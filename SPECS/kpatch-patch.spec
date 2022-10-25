@@ -6,13 +6,16 @@
 %define kernel_ver	4.18.0-372.13.1.el8_6
 %define kpatch_ver	0.9.6
 %define rpm_ver		1
-%define rpm_rel		1
+%define rpm_rel		2
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
 #
 # https://bugzilla.redhat.com/2093006
 Source100: CVE-2022-32250.patch
+#
+# https://bugzilla.redhat.com/2122584
+Source101: CVE-2022-2588.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -151,6 +154,9 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Mon Oct 10 2022 Yannick Cote <ycote@redhat.com> [1-2.el8_6]
+- kernel: a use-after-free in cls_route filter implementation may lead to privilege escalation [2122584] {CVE-2022-2588}
+
 * Thu Jul 21 2022 Joe Lawrence <joe.lawrence@redhat.com> [1-1.el8_6]
 - kernel: a use-after-free write in the netfilter subsystem can lead to privilege escalation to root [2093006] {CVE-2022-32250}
 
